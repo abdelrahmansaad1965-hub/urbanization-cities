@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Urban Chronicles | Architectural Urban Design Portfolio</title>
+  <!-- Google Fonts + Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] },
+          animation: { 'fade-in': 'fadeIn 0.5s ease-out forwards' },
+          keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #05070A; overflow-x: hidden; }
+    .section-container { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+    .section-container.active { display: block; opacity: 1; animation: fadeIn 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards; }
+    .nav-active { color: #0ff !important; border-bottom: 2px solid #0ff; }
+    .glass-nav { backdrop-filter: blur(16px); background: rgba(5, 7, 12, 0.85); border-bottom: 1px solid rgba(0, 255, 255, 0.2); }
+    .glass-card { background: rgba(15, 25, 35, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(0, 255, 255, 0.15); transition: all 0.35s ease; }
+    .glass-card:hover { border-color: rgba(0, 255, 255, 0.5); transform: translateY(-6px); box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.2); }
+    .unified-img { width: 100%; height: 300px; object-fit: cover; border-radius: 12px; }
+    .img-wrapper { width: 100%; height: 300px; overflow: hidden; border-radius: 12px; background: #0a0f18; }
+    .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .glass-card:hover .img-wrapper img { transform: scale(1.02); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f16; }
+    ::-webkit-scrollbar-thumb { background: #0ff; border-radius: 10px; }
+  </style>
+</head>
+<body class="text-gray-200">
+
+  <!-- Fixed Navigation Bar -->
+  <nav class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300 py-3 md:py-4">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center">
+      <div class="text-xl md:text-2xl font-bold tracking-tight">
+        <span class="bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent">URBAN</span><span class="text-white">·CHRONICLES</span>
+      </div>
+      <div class="hidden md:flex space-x-6 lg:space-x-8 text-sm font-medium" id="navLinks">
+        <a href="#" data-section="home" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">Home</a>
+        <a href="#" data-section="ancient" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">Ancient Eras</a>
+        <a href="#" data-section="us-planning" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">US Planning</a>
+        <a href="#" data-section="transportation" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">Transportation</a>
+        <a href="#" data-section="amenities" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">Amenities</a>
+        <a href="#" data-section="future" class="nav-link text-gray-300 hover:text-cyan-400 transition pb-1">Future Cities</a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-2xl text-cyan-300">☰</button>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden flex-col space-y-3 px-6 py-4 bg-black/90 backdrop-blur-lg border-t border-cyan-500/30">
+      <a href="#" data-section="home" class="mobile-nav-link text-gray-200 py-2">Home</a>
+      <a href="#" data-section="ancient" class="mobile-nav-link text-gray-200 py-2">Ancient Eras</a>
+      <a href="#" data-section="us-planning" class="mobile-nav-link text-gray-200 py-2">US Planning</a>
+      <a href="#" data-section="transportation" class="mobile-nav-link text-gray-200 py-2">Transportation</a>
+      <a href="#" data-section="amenities" class="mobile-nav-link text-gray-200 py-2">Amenities</a>
+      <a href="#" data-section="future" class="mobile-nav-link text-gray-200 py-2">Future Cities</a>
+    </div>
+  </nav>
+
+  <main class="pt-24 md:pt-28">
+    <!-- ==================== HOME / HERO SECTION ==================== -->
+    <section id="home-section" data-section-id="home" class="section-container active max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-cyan-950/40 rounded-full px-4 py-1.5 border border-cyan-500/40 mb-6">
+          <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span></span>
+          <span class="text-xs uppercase tracking-wider font-semibold text-cyan-300">Architectural Urban Portfolio</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight bg-gradient-to-r from-white via-cyan-100 to-blue-300 bg-clip-text text-transparent">The Urban Journey:<br>From Ancient Origins to AI Cities</h1>
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mt-6 leading-relaxed">Exploring 5,000 years of urban intelligence — sacred Egyptian layouts, Roman engineering, American grid innovation, and AI-driven cognitive metropolises.</p>
+        <div class="mt-10 flex flex-wrap gap-5 justify-center">
+          <a href="#" data-section="ancient" class="px-7 py-3 rounded-full bg-cyan-600/20 border border-cyan-500 text-cyan-200 font-medium backdrop-blur transition hover:bg-cyan-500/30">Explore Blueprints →</a>
+          <a href="#" data-section="future" class="px-7 py-3 rounded-full bg-white/5 border border-white/20 text-gray-200 transition hover:border-cyan-400">Future Visions</a>
+        </div>
+        <div class="mt-16 w-full rounded-2xl overflow-hidden border border-cyan-500/30 shadow-2xl">
+          <img src="https://images.pexels.com/photos/235734/pexels-photo-235734.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Architectural urban landscape classical and modern fusion" class="w-full h-auto max-h-96 object-cover rounded-2xl">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANCIENT ERA SECTION ==================== -->
+    <section id="ancient-section" data-section-id="ancient" class="section-container max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="text-center mb-12">
+        <span class="text-amber-400 tracking-wider text-sm uppercase">master plans & engineering</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-2">Ancient Urban Intelligence</h2>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-amber-400 to-amber-600 mx-auto mt-3"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-4">Architectural reconstructions & technical layouts of classical cities</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://media.istockphoto.com/id/2185006951/photo/temple-of-ramesses-iii.jpg?s=1024x1024&w=is&k=20&c=lIuD213XuF5GsHc7IYonVzBvB5q4dHBfw3QzRsywCVk=" alt="Temple of Ramesses III - Ancient Egyptian architecture">
+          </div>
+          <h3 class="text-2xl font-bold text-amber-300">🇪🇬 Egypt: Sacred Axis & Temple Planning</h3>
+          <p class="text-gray-300 mt-3 leading-relaxed">Ancient Egyptian urbanism followed celestial alignment. Karnak and Luxor temples were designed as processional axes connecting sanctuaries, obelisks, and pylons. This architectural layout reveals a hierarchical system where the divine realm intersected with civic administration. Mudbrick residential zones surrounded stone-built eternal structures, creating one of history's most influential sacred geometries.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://images.unsplash.com/photo-1578301978577-5189c83839ae?q=80&w=1438&auto=format&fit=crop" alt="Roman Colosseum and ancient urban engineering">
+          </div>
+          <h3 class="text-2xl font-bold text-amber-300">🏺 Rome: Engineering Blueprint & Urban Systems</h3>
+          <p class="text-gray-300 mt-3 leading-relaxed">Rome perfected the urban machine: aqueducts, multi-layered road networks, and the Cloaca Maxima sewer system. This engineering marvel illustrates how gravity-fed water supply, concrete innovation, and insulae created unprecedented density and hygiene. Roman castra standardized orthogonal layouts, directly influencing Western city planning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== US PLANNING SECTION ==================== -->
+    <section id="us-planning-section" data-section-id="us-planning" class="section-container max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="text-center mb-12">
+        <span class="text-cyan-300 font-mono text-sm tracking-wider">★ the american grid & zoning ★</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-2">The US Planning Revolution</h2>
+        <div class="w-20 h-0.5 bg-cyan-400 mx-auto mt-3"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- SAVANNAH IMAGE - UPDATED WITH YOUR NEW URL -->
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://images.unsplash.com/photo-1592663283246-c843227611ce?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2F2YW5uYWglMjBnZW9yZ2lhfGVufDB8fDB8fHww" alt="Aerial view of Savannah Historic District with green squares">
+          </div>
+          <h3 class="text-2xl font-bold text-cyan-300">🌳 Savannah Ward System (James Oglethorpe, 1733)</h3>
+          <p class="text-gray-200 mt-3 leading-relaxed">America's first planned city, Savannah introduced a visionary ward design: each ward comprised residential blocks surrounding a central public square, with civic lots for churches and markets. This aerial planning map highlights the iconic green squares that fostered walkability, social equity, and public health. Oglethorpe's utopian model prevented slums and inspired the Garden City movement.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://images.pexels.com/photos/1486222/pexels-photo-1486222.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aerial view of Manhattan's rigid street grid">
+          </div>
+          <h3 class="text-2xl font-bold text-cyan-300">🗽 NYC's 1916 Zoning Resolution & Setback Laws</h3>
+          <p class="text-gray-200 mt-3 leading-relaxed">The 1811 Commissioner's Plan imposed a rigid grid of 12 avenues and 155 crosstown streets across Manhattan. Decades later, the 1916 Zoning Resolution introduced setback requirements, limiting tower bulk and ensuring light and air reached streets. This regulation sparked the iconic "wedding cake" skyscraper silhouette, shaping modern density control worldwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRANSPORTATION SECTION ==================== -->
+    <section id="transportation-section" data-section-id="transportation" class="section-container max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="text-center mb-12">
+        <span class="text-green-400 tracking-wider text-sm uppercase">moving the metropolis</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-2">Urban Transportation Networks</h2>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-green-400 to-cyan-400 mx-auto mt-3"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-4">The arteries of civilization — how people and goods move through cities</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- LEFT CARD: Public Transit (Transportation Collage) -->
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://images.unsplash.com/photo-1529179307417-ca83d48bd790?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Urban transportation collage - trains, buses, and city mobility">
+          </div>
+          <h3 class="text-2xl font-bold text-green-300">🚇 Public Transit & Mass Mobility</h3>
+          <p class="text-gray-300 mt-3 leading-relaxed">Efficient public transportation is the backbone of any thriving metropolis. From underground subways and light rail to bus rapid transit (BRT) and bike-sharing networks, modern cities invest in multi-modal systems that reduce congestion, lower emissions, and connect communities. Integrated ticketing, real-time arrival data, and accessible design ensure that transit serves all citizens equally. Cities like Tokyo, London, and Singapore demonstrate how world-class transit drives economic productivity and quality of life.</p>
+        </div>
+        <!-- RIGHT CARD: Future Mobility - UPDATED WITH YOUR NEW URL -->
+        <div class="glass-card rounded-2xl p-5 transition-all">
+          <div class="img-wrapper mb-5">
+            <img src="https://images.unsplash.com/photo-1519608220182-b0ee9d0f54d6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Future autonomous vehicles and smart traffic systems">
+          </div>
+          <h3 class="text-2xl font-bold text-green-300">🚀 Future Mobility & Smart Transit</h3>
+          <p class="text-gray-300 mt-3 leading-relaxed">The next generation of urban transportation includes autonomous electric shuttles, on-demand mobility-as-a-service (MaaS), and vertical takeoff aircraft (eVTOL) for air taxis. AI-powered traffic management systems synchronize signals, predict congestion, and prioritize emergency vehicles and public transit. Hyperloop corridors and high-speed rail connect mega-regions. These innovations promise safer, greener, and more equitable access — transforming how we experience the daily commute.</p>
+        </div>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-6 text-center">
+        <div class="bg-white/5 rounded-xl p-4 border border-green-500/20"><span class="text-3xl block">🚌</span><span class="font-semibold text-green-300">BRT Systems</span><p class="text-xs text-gray-400 mt-1">Dedicated bus lanes with rapid boarding</p></div>
+        <div class="bg-white/5 rounded-xl p-4 border border-green-500/20"><span class="text-3xl block">🚇</span><span class="font-semibold text-green-300">Metro Networks</span><p class="text-xs text-gray-400 mt-1">Underground & above-ground rail</p></div>
+        <div class="bg-white/5 rounded-xl p-4 border border-green-500/20"><span class="text-3xl block">🚲</span><span class="font-semibold text-green-300">Micro-Mobility</span><p class="text-xs text-gray-400 mt-1">E-scooters, bike-share, last-mile solutions</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== AMENITIES SECTION ==================== -->
+    <section id="amenities-section" data-section-id="amenities" class="section-container max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold">🏙️ Essential Urban Amenities</h2>
+        <p class="text-gray-400 mt-2">Infrastructure layers that define resilient, livable cities</p>
+        <div class="w-20 h-0.5 bg-cyan-400 mx-auto mt-3"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.pexels.com/photos/208702/pexels-photo-208702.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Public park" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Public Parks</h3><p class="text-sm text-gray-300">Green lungs, recreation, ecological balance.</p></div></div>
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.unsplash.com/photo-1529179307417-ca83d48bd790?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Public transit collage" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Public Transit</h3><p class="text-sm text-gray-300">Subways, BRT, low-carbon mobility.</p></div></div>
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.pexels.com/photos/263210/pexels-photo-263210.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hospital" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Healthcare Access</h3><p class="text-sm text-gray-300">Emergency care, clinics, public health.</p></div></div>
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.unsplash.com/photo-1607271867912-322f7e83d6fa?q=80&w=774&auto=format&fit=crop" alt="Clean water treatment facility" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Clean Water</h3><p class="text-sm text-gray-300">Filtration, sanitation, resilient supply.</p></div></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6 mt-8">
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg?auto=compress&cs=tinysrgb&w=600" alt="University library" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Education Hubs</h3><p class="text-sm text-gray-300">Schools, universities, lifelong learning.</p></div></div>
+        <div class="glass-card rounded-xl p-4 transition-all"><div class="img-wrapper h-44"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=872&auto=format&fit=crop" alt="Solar panels renewable energy" class="w-full h-full object-cover rounded-lg"></div><div class="p-3"><h3 class="font-bold text-cyan-300">Energy Networks</h3><p class="text-sm text-gray-300">Renewable microgrids, resilient power.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== FUTURE CITIES SECTION ==================== -->
+    <section id="future-section" data-section-id="future" class="section-container max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="flex flex-col lg:flex-row gap-12 items-center">
+        <div class="flex-1">
+          <span class="text-cyan-400 border-l-3 border-cyan-400 pl-3 text-sm uppercase">cognitive urbanism</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-3 leading-tight">Smart Cities & <span class="text-cyan-300">AI-driven Urbanization</span></h2>
+          <p class="text-gray-200 text-lg mt-5 leading-relaxed">Artificial intelligence, digital twins, and the Internet of Things are transforming metropolises into responsive, learning ecosystems. Real-time data optimizes traffic flow, reduces carbon emissions, predicts infrastructure maintenance, and personalizes public services.</p>
+          <ul class="mt-6 space-y-3">
+            <li class="flex gap-3"><span class="text-cyan-400">▹</span>Generative design for carbon-neutral districts</li>
+            <li class="flex gap-3"><span class="text-cyan-400">▹</span>Autonomous drones & aerial ride-sharing corridors</li>
+            <li class="flex gap-3"><span class="text-cyan-400">▹</span>Self-healing infrastructure (roads, smart grids)</li>
+            <li class="flex gap-3"><span class="text-cyan-400">▹</span>Ethical AI for inclusive planning & real-time resource allocation</li>
+          </ul>
+        </div>
+        <div class="flex-1 space-y-4">
+          <div class="img-wrapper h-64"><img src="https://images.unsplash.com/photo-1569669568853-34d8da6b1db6?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Future highway and smart roads with autonomous vehicles" class="w-full h-full object-cover rounded-xl"></div>
+          <div class="img-wrapper h-48"><img src="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=800" alt="High tech city neon" class="w-full h-full object-cover rounded-xl"></div>
+        </div>
+      </div>
+      <div class="mt-12 bg-black/30 rounded-xl p-5 border border-cyan-800/50 backdrop-blur-sm">
+        <p class="text-gray-300 italic">"By 2050, nearly 70% of the global population will reside in urban areas. AI-driven urban systems will become silent partners — orchestrating energy, mobility, and resilience while safeguarding human agency." — <span class="text-cyan-300">Global Urban Innovation Report</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 border-t border-white/5 text-center text-gray-400 text-sm mt-8">
+    <div class="max-w-7xl mx-auto px-6">© 2025 Urban Chronicles — Architectural Urban Portfolio | Evolution of Cities: From Sacred Plans to AI Metropolis</div>
+  </footer>
+
+  <script>
+    // SPA ROUTER - Handles all navigation and smooth section switching
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = {
+        home: document.getElementById('home-section'),
+        ancient: document.getElementById('ancient-section'),
+        'us-planning': document.getElementById('us-planning-section'),
+        transportation: document.getElementById('transportation-section'),
+        amenities: document.getElementById('amenities-section'),
+        future: document.getElementById('future-section')
+      };
+
+      function activateSection(sectionId) {
+        Object.values(sections).forEach(section => {
+          if (section) section.classList.remove('active');
+        });
+        if (sections[sectionId]) sections[sectionId].classList.add('active');
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('data-section') === sectionId) link.classList.add('nav-active');
+          else link.classList.remove('nav-active');
+        });
+        
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          if (link.getAttribute('data-section') === sectionId) {
+            link.classList.add('text-cyan-400');
+            link.classList.remove('text-gray-200');
+          } else {
+            link.classList.remove('text-cyan-400');
+            link.classList.add('text-gray-200');
+          }
+        });
+        
+        history.pushState(null, null, `#${sectionId}`);
+      }
+
+      document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const sectionId = link.getAttribute('data-section');
+          activateSection(sectionId);
+          const mobileNav = document.getElementById('mobileNav');
+          if (mobileNav) mobileNav.classList.add('hidden');
+        });
+      });
+      
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); mobileNav.classList.toggle('hidden'); });
+        document.addEventListener('click', (event) => {
+          if (!mobileNav.contains(event.target) && !mobileBtn.contains(event.target) && !mobileNav.classList.contains('hidden')) {
+            mobileNav.classList.add('hidden');
+          }
+        });
+      }
+      
+      window.addEventListener('popstate', () => {
+        const hash = window.location.hash.slice(1);
+        if (hash && sections[hash]) activateSection(hash);
+        else activateSection('home');
+      });
+      
+      const initialHash = window.location.hash.slice(1);
+      if (initialHash && sections[initialHash]) activateSection(initialHash);
+      else activateSection('home');
+    });
+  </script>
+</body>
+</html>
